@@ -1,0 +1,12 @@
+.container {
+  border: 8px solid black;
+  display: flex;
+  justify-content: center;
+}
+
+.box {
+  height: 180px;
+  width: 180px;
+  background-color: #0071ff;
+  font-size: 40px;
+}
