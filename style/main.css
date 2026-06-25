@@ -2,9 +2,11 @@
   border: 8px solid black;
   min-height: 800px;
   display: flex;
-  justify-content: flex-start;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
-  flex-direction: column-reverse;
+  align-content: space-evenly;
 }
 
 .box {
