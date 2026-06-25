@@ -1,9 +1,10 @@
 .container {
   border: 8px solid black;
-  display: flex;
-  justify-content: space-between;
   min-height: 800px;
+  display: flex;
+  justify-content: flex-start;
   align-items: center;
+  flex-direction: column-reverse;
 }
 
 .box {
