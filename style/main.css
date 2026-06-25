@@ -5,15 +5,20 @@
 .grid-container {
   height: 800px;
   display: grid;
-  grid-template-columns: 300px 1fr;
+  grid-template-columns: 200px 200px 200px;
+  grid-template-rows: 200px 200px 200px;
   gap: 1em;
+  justify-items: center;
+  align-items: center;
 }
 
 .item {
+  height: 20px;
+  width: 20px;
   padding: 2em;
   background-color: var(--primary-color);
   color: white;
   text-align: center;
   border-radius: 8px;
-  font-size: 2rem;
+  font-size: 1rem;
 }
