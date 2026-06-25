@@ -3,6 +3,13 @@
   min-height: 800px;
   display: flex;
   gap: 10px;
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+
+#box-1 {
+  align-self: center;
+  margin-right: auto;
 }
 
 .box {
