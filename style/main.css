@@ -5,12 +5,9 @@
   gap: 10px;
 }
 
-#box-1 {
-  flex-grow: 1;
-}
-
 .box {
-  flex-grow: 0;
+  flex-shrink: 1;
+  min-width: 100px;
   height: 180px;
   width: 180px;
   background-color: #0071ff;
@@ -18,4 +15,10 @@
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+@media (max-width: 575px) {
+  .container {
+    flex-wrap: wrap;
+  }
 }
