@@ -5,8 +5,9 @@
 .grid-container {
   height: 800px;
   display: grid;
-  grid-template-columns: 200px 200px 200px;
-  grid-template-rows: 200px 200px 200px;
+  grid-auto-rows: 200px;
+  grid-auto-columns: 200px;
+  grid-auto-flow: column;
   gap: 1em;
   justify-items: center;
   align-items: center;
