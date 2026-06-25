@@ -1,47 +1,84 @@
 :root {
-  --grid-background: #161924;
-  --child-1-color: #0063ff;
-  --child-2-color: #c800ff;
+  --background-color: rgb(17, 17, 53);
+  --flex-color: rgb(95, 177, 197);
+  --flex-color-t: rgb(13, 90, 121);
+  --grid-color: rgb(221, 149, 206);
+  --grid-color-t: rgb(105, 62, 109);
 }
 
-.header-bar {
-  display: grid;
-  grid-template-columns: 1fr max-content max-content max-content;
-  align-items: center;
-  gap: 2em;
-  padding: 1em;
-  margin-bottom: 2em;
-  border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+body {
+  background-color: var(--background-color);
 }
 
-.item {
+.container-container {
+  text-align: center;
   font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
-  font-size: 1em;
+  color: white;
+}
+
+.flex-container {
+  margin: 50px auto;
+  width: min(1100px, 95%);
+  display: flex;
   gap: 1em;
 }
 
-.products-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  justify-content: center;
-  gap: 1em;
-}
-
-.product {
-  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
-  font-size: 1em;
+.flex-container .card {
+  flex: 1;
+  padding: 2em;
+  border-radius: 0.5em;
+  background-color: var(--flex-color-t);
+  color: var(--flex-color);
+  border: 5px solid var(--flex-color);
+  text-align: center;
   display: flex;
   flex-direction: column;
+  gap: 1em;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+}
+
+.flex-container p {
+  flex-grow: 1;
+}
+
+.card button {
+  padding: 2em;
+  border-radius: 0.5em;
+  background-color: var(--flex-color);
+  color: var(--flex-color-t);
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  border: none;
+  font-size: 1em;
+}
+
+.grid-container {
+  margin: 50px auto;
+  width: min(1100px, 95%);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1em;
+}
+
+.grid-container .card {
+  padding: 2em;
+  border-radius: 0.5em;
+  background-color: var(--grid-color-t);
+  color: var(--grid-color);
+  border: 5px solid var(--grid-color);
   text-align: center;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  flex-direction: column;
+  gap: 1em;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
 }
 
-.product p {
-  font-weight: 600;
-}
-
-.product img {
-  height: auto;
-  border-radius: 10px;
-  object-fit: contain;
-  width: 100%;
+.grid-container button {
+  padding: 2em;
+  border-radius: 0.5em;
+  background-color: var(--grid-color);
+  color: var(--grid-color-t);
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  border: none;
+  font-size: 1em;
 }
