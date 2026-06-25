@@ -3,9 +3,10 @@
 }
 
 .grid-container {
+  height: 800px;
   display: grid;
-  grid-template-columns: 200px 200px 400px;
-  grid-template-rows: 300px 200px 200px;
+  grid-template-columns: 1fr 2fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr;
   gap: 1em;
 }
 
