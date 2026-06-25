@@ -1,0 +1,19 @@
+:root {
+  --primary-color: #3498db; /* Ein schönes Blau */
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: 200px 200px 400px;
+  grid-template-rows: 300px 200px 200px;
+  gap: 1em;
+}
+
+.item {
+  padding: 2em;
+  background-color: var(--primary-color);
+  color: white;
+  text-align: center;
+  border-radius: 8px;
+  font-size: 2rem;
+}
