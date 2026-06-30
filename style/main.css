@@ -1,0 +1,23 @@
+body {
+  display: grid;
+
+  align-items: center;
+}
+
+button {
+  border: none;
+  background: #0071ff;
+  padding: 0.8em 2.5em;
+  border-radius: 100px;
+  color: white;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 150ms ease;
+}
+
+button:hover {
+  background-color: #16d4ff;
+  scale: 2;
+}
