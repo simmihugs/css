@@ -1,7 +1,8 @@
 body {
-  display: grid;
-
+  display: flex;
   align-items: center;
+  justify-content: center;
+  height: 800px;
 }
 
 button {
@@ -19,5 +20,5 @@ button {
 
 button:hover {
   background-color: #16d4ff;
-  scale: 2;
+  scale: 1.5;
 }
