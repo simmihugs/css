@@ -7,13 +7,19 @@
   </head>
   <body>
     <div class="center">
-      <div class="latter">
-        <div class="step">1</div>
-        <div class="step">2</div>
-        <div class="step">3</div>
-        <div class="step">4</div>
-        <div class="step">5</div>
-        <div class="step">6</div>
+      <div class="calendar">
+        <div class="box">1</div>
+        <div class="box">2</div>
+        <div class="box">3</div>
+        <div class="box">4</div>
+        <div class="box">5</div>
+        <div class="box">6</div>
+        <div class="box">7</div>
+        <div class="box">8</div>
+        <div class="box">9</div>
+        <div class="box">10</div>
+        <div class="box">11</div>
+        <div class="box">12</div>
       </div>
     </div>
   </body>
@@ -26,6 +32,9 @@
       --my-color-2: rgb(88, 87, 87);
       --my-color-3: rgb(51, 35, 82);
       --my-color-4: rgb(36, 36, 36);
+      --box-size: 50px;
+      --box-margin: 3px;
+      --calendar-width: calc((var(--box-size) + (var(--box-margin) * 2)) * 4);
     }
 
     body {
@@ -42,19 +51,41 @@
       height: stretch;
     }
 
-    .step {
-      height: 20px;
-      border-radius: 5px;
+    .calendar {
       display: flex;
-      justify-content: flex-start;
+      flex-wrap: wrap;
+      width: var(--calendar-width);
+    }
+
+    .box {
+      background: linear-gradient(
+        135deg,
+        rgb(59, 130, 246) 0%,
+        rgb(29, 78, 216) 100%
+      );
+      display: flex;
+      justify-content: center;
       align-items: center;
-      padding-left: 10px;
-      width: calc(sibling-index() * 50px);
-      color: var(--my-color-2);
-      background-color: aquamarine;
-      font-family: "Comic Neue", kursive;
+      font-family: "Comic Neue", cursive;
       font-size: 1.2rem;
-      margin: 3px;
+      margin: var(--box-margin);
+      color: white;
+      border-radius: 10px;
+      height: var(--box-size);
+      width: var(--box-size);
+      animation: pop-in 0.4s ease both;
+      animation-delay: calc(sibling-index() * 100ms);
+    }
+
+    @keyframes pop-in {
+      0% {
+        transform: scale(0.3);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
     }
   </style>
 </html>
