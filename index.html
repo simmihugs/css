@@ -6,7 +6,7 @@
     <title>Document</title>
   </head>
   <body>
-    <div class="element">Hello</div>
+    <div class="element clip-path">Hello</div>
   </body>
   <style>
     @import url("https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap");
@@ -17,13 +17,23 @@
       padding: 0;
     }
 
+    .clip-path {
+      clip-path: shape(
+        from 50% 0%,
+        arc to 100% 50% of 50%,
+        arc to 50% 100% of 50%,
+        arc to 0% 50% of 50%,
+        arc to 50% 0% of 50%,
+        close
+      );
+    }
+
     .element {
       margin: 20px;
       width: 200px;
       height: 200px;
       background-color: dodgerblue;
-      border-radius: 60px;
-      corner-shape: scoop bevel superellipse(4) notch;
+
       display: flex;
       justify-content: center;
       align-items: center;
