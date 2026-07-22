@@ -6,6 +6,12 @@
     <title>Document</title>
   </head>
   <body>
+    <select name="myselect" id="myselect">
+      <option value="vanilla">🍦 Vanilla</option>
+      <option value="solid">🧊 Solid</option>
+      <option value="react">⚛️ React</option>
+      <option value="svelte">🔥 Svelte</option>
+    </select>
     <div class="element">Hello</div>
     <div class="parent">
       <div class="offset-path"></div>
@@ -31,6 +37,36 @@
         curve to 15% 85% with 0% 50%,
         curve to 50% 50% with 30% 85%
       );
+    }
+
+    select {
+      appearance: base-select;
+      font-family: "Comic Neue", cursive;
+      font-size: 1rem;
+    }
+
+    select::picker(select) {
+      background: #161b22;
+      border: 2px solid #58a6ff;
+      border-radius: 0 0 10px 10px;
+    }
+
+    select::picker-icon {
+      content: "";
+
+      width: 20px;
+      height: 20px;
+
+      background-image: url("test.svg");
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+
+      transition: transform 0.2s ease;
+    }
+
+    select:open::picker-icon {
+      transform: rotate(180deg);
     }
 
     body {
