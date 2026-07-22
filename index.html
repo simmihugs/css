@@ -7,11 +7,13 @@
   </head>
   <body>
     <div class="center">
-      <div class="catbox">
-        <img src="kitty.jpg" alt="miau" class="kitty" />
-        <div class="topy">
-          <div class="name">Fluffy Cat</div>
-        </div>
+      <div class="latter">
+        <div class="step">1</div>
+        <div class="step">2</div>
+        <div class="step">3</div>
+        <div class="step">4</div>
+        <div class="step">5</div>
+        <div class="step">6</div>
       </div>
     </div>
   </body>
@@ -40,37 +42,19 @@
       height: stretch;
     }
 
-    .catbox {
-      display: flex;
-      flex-direction: row;
-      padding: 10px;
-      gap: 10px;
-      align-items: center;
+    .step {
+      height: 20px;
       border-radius: 5px;
-      border: 2px solid var(--my-color-2);
-      background-color: var(--my-color-3);
-      height: 90px;
-    }
-
-    .topy {
       display: flex;
-      align-items: flex-start;
-      height: 100%;
-    }
-
-    .name {
+      justify-content: flex-start;
+      align-items: center;
+      padding-left: 10px;
+      width: calc(sibling-index() * 50px);
+      color: var(--my-color-2);
+      background-color: aquamarine;
       font-family: "Comic Neue", kursive;
-      font-size: 2rem;
-      color: var(--my-color);
-      text-box-trim: trim-start;
-      text-box-edge: cap text;
-    }
-
-    img {
-      width: 84px;
-      height: 84px;
-      border-radius: 50px;
-      corner-shape: squircle;
+      font-size: 1.2rem;
+      margin: 3px;
     }
   </style>
 </html>
