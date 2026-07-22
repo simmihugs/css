@@ -4,43 +4,64 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CSS</title>
+    <script>
+      function setTheme(theme) {
+        document.documentElement.style.setProperty('--theme', theme);
+        console.log(theme);
+      }
+    </script>
   </head>
   <body>
     <div class="center">
-      <div class="calendar">
-        <div class="box">1</div>
-        <div class="box">2</div>
-        <div class="box">3</div>
-        <div class="box">4</div>
-        <div class="box">5</div>
-        <div class="box">6</div>
-        <div class="box">7</div>
-        <div class="box">8</div>
-        <div class="box">9</div>
-        <div class="box">10</div>
-        <div class="box">11</div>
-        <div class="box">12</div>
+      <div class="container">
+      <div class="note">CLICK TO TOGGLE THEME</div>
+      <div class="buttons">
+        <div class="toggle-button" onclick="setTheme('light')">🌞Light</div>
+        <div class="toggle-button" onclick="setTheme('dark')">🌛Dark</div>
       </div>
+      <div class="hello-world">
+        <div class="title">Hello World</div>
+        <div class="subtitle">--theme changes everything</div>
+      </div>
+      </div>
+    </div>
     </div>
   </body>
 
   <style>
-    @import url("https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap");
+    @import url('https://fonts.googleapis.com/css2?family=Geist+Mono:ital,wght@0,100..900;1,100..900&display=swap');
 
     :root {
-      --my-color: rgb(228, 228, 228);
-      --my-color-2: rgb(88, 87, 87);
-      --my-color-3: rgb(51, 35, 82);
-      --my-color-4: rgb(36, 36, 36);
+      --my-white: rgb(255, 255, 255);
+      --my-light-gray: rgb(209, 209, 209);
+      --my-gray: rgb(107, 100, 100);
+      --my-gray-dark: rgb(49, 49, 49);
+      --my-background: rgb(23, 16, 37);
+      --my-highlight: rgb(87, 157, 236);
+
+      /* variable werte */
       --box-size: 50px;
       --box-margin: 3px;
       --calendar-width: calc((var(--box-size) + (var(--box-margin) * 2)) * 4);
+
+      /* theme */
+      --theme: 'dark';
+
+      --theme-background-dark: #161B22;      
+      --theme-background-light: #F0F6FC;
+      --theme-alternative: #21262D;
+
+      --theme-color-dark: #E6EDF3;
+      --theme-color-light: #0D1117;      
+      --theme-alternative-color: #E6EDF3;
     }
 
     body {
       height: 100vh;
       margin: 0;
       padding: 0;
+      background-color: var(--my-background);
+      font-family: "Geist Mono", monospace;
     }
 
     .center {
@@ -51,41 +72,70 @@
       height: stretch;
     }
 
-    .calendar {
-      display: flex;
-      flex-wrap: wrap;
-      width: var(--calendar-width);
+    .note {
+      margin: 5px;
+      color: var(--my-gray);
+      font-size: 0.65rem;
     }
 
-    .box {
-      background: linear-gradient(
-        135deg,
-        rgb(59, 130, 246) 0%,
-        rgb(29, 78, 216) 100%
-      );
+    .buttons {
+      display: flex;
+      flex-direction: row;
+    }
+
+    .toggle-button {
       display: flex;
       justify-content: center;
       align-items: center;
-      font-family: "Comic Neue", cursive;
-      font-size: 1.2rem;
-      margin: var(--box-margin);
-      color: white;
-      border-radius: 10px;
-      height: var(--box-size);
-      width: var(--box-size);
-      animation: pop-in 0.4s ease both;
-      animation-delay: calc(sibling-index() * 100ms);
+      border: 2px solid var(--my-gray-dark);
+      color: var(--my-white);
+      width: 100%;
+      margin: 5px;
+      padding: 10px;
+      border-radius: 5px;
+      font-size: 0.65rem;
+      cursor: pointer;
     }
 
-    @keyframes pop-in {
-      0% {
-        transform: scale(0.3);
-        opacity: 0;
-      }
-      100% {
-        transform: scale(1);
-        opacity: 1;
-      }
+    .toggle-button:hover {
+      border: 2px solid var(--my-highlight);
     }
+
+    .hello-world {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 50px;
+      border: 2px solid var(--my-light-gray);
+      margin: 5px;
+      padding: 15px;
+      border-radius: 10px;
+      width: 250px;
+
+
+      background: if(
+        style(--theme: dark): var(--theme-background-dark);
+        style(--theme: light): var(--theme-background-light);
+        else: var(--theme-alternative);
+      );
+
+      color: if(
+        style(--theme: dark): var(--theme-color-dark);
+        style(--theme: light): var(--theme-color-light);
+        else: var(--theme-alternative-color);
+      );
+
+    }
+
+    .title {
+      font: bold 1.2rem "Comic Neue", sans-serif;
+    }
+
+    .subtitle {
+      font-size: 0.65rem;
+      color: var(--my-gray);
+    }
+
   </style>
 </html>
