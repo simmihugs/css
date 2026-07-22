@@ -6,12 +6,14 @@
     <title>Document</title>
   </head>
   <body>
-    <div class="carousel-wrapper">
-      <div class="carousel">
-        <div class="item box A">A</div>
-        <div class="item box B">B</div>
-        <div class="item box C">C</div>
-        <div class="item box D">D</div>
+    <div class="center">
+      <div class="carousel-wrapper">
+        <div class="carousel">
+          <div class="item box A">A</div>
+          <div class="item box B">B</div>
+          <div class="item box C">C</div>
+          <div class="item box D">D</div>
+        </div>
       </div>
     </div>
   </body>
@@ -22,9 +24,22 @@
       --color1: rgba(0 0 0 0);
     }
 
+    body {
+      height: 100vh;
+      margin: 0;
+      padding: 0;
+      border-style: border-box;
+    }
+    .center {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+    }
+
     .box {
-      flex: 0 0 100%;
-      width: 120px;
+      scroll-snap-align: center;
+      width: 150px;
       height: 100px;
       border-radius: 5px;
       display: flex;
@@ -32,12 +47,11 @@
       align-items: center;
       font-family: "Neue Comic", cursive;
       font-size: 1.2rem;
-
-      scroll-snap-align: center;
     }
 
     .carousel-wrapper {
-      width: 350px;
+      width: 80px;
+      background-color: #c8def8;
     }
 
     .carousel {
