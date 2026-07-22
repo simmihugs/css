@@ -7,17 +7,24 @@
   </head>
   <body>
     <div class="center">
-      <p class="text">Agyp</p>
-
       <div class="catbox">
         <img src="kitty.jpg" alt="miau" class="kitty" />
-        <p class="name">Fluffy Cat</p>
+        <div class="topy">
+          <div class="name">Fluffy Cat</div>
+        </div>
       </div>
     </div>
   </body>
 
   <style>
     @import url("https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap");
+
+    :root {
+      --my-color: rgb(228, 228, 228);
+      --my-color-2: rgb(88, 87, 87);
+      --my-color-3: rgb(51, 35, 82);
+      --my-color-4: rgb(36, 36, 36);
+    }
 
     body {
       height: 100vh;
@@ -26,24 +33,44 @@
     }
 
     .center {
-      background-color: rgb(37, 41, 39);
+      background-color: var(--my-color-4);
       display: flex;
       justify-content: center;
       align-items: center;
       height: stretch;
     }
 
-    .text {
+    .catbox {
+      display: flex;
+      flex-direction: row;
+      padding: 10px;
+      gap: 10px;
+      align-items: center;
+      border-radius: 5px;
+      border: 2px solid var(--my-color-2);
+      background-color: var(--my-color-3);
+      height: 90px;
+    }
+
+    .topy {
+      display: flex;
+      align-items: flex-start;
+      height: 100%;
+    }
+
+    .name {
       font-family: "Comic Neue", kursive;
-      font-size: 3rem;
-      color: white;
+      font-size: 2rem;
+      color: var(--my-color);
+      text-box-trim: trim-start;
+      text-box-edge: cap text;
+    }
 
-      border-top: 2px solid rgb(148, 218, 139);
-      border-bottom: 2px solid rgb(148, 218, 139);
-
-      /* text-box: trim-start cap text; */
-      /* text-box: trim-end text alphabetic; */
-      text-box: trim-both ex alphabetic;
+    img {
+      width: 84px;
+      height: 84px;
+      border-radius: 50px;
+      corner-shape: squircle;
     }
   </style>
 </html>
