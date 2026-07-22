@@ -6,10 +6,32 @@
     <title>Document</title>
   </head>
   <body>
-    <div class="element clip-path">Hello</div>
+    <div class="element">Hello</div>
+    <div class="parent">
+      <div class="offset-path"></div>
+      <div class="haus"></div>
+    </div>
   </body>
   <style>
     @import url("https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap");
+
+    :root {
+      --mein-pfad2: shape(
+        from 20px 100px,
+        curve to 100px 40px with 50px 40px,
+        curve to 30px 140px with 50px 40px,
+        curve to 20px 100px with 50px 40px
+      );
+      --mein-pfad: shape(
+        from 50% 50%,
+        curve to 85% 15% with 70% 15%,
+        curve to 85% 85% with 100% 50%,
+        curve to 50% 50% with 70% 85%,
+        curve to 15% 15% with 30% 15%,
+        curve to 15% 85% with 0% 50%,
+        curve to 50% 50% with 30% 85%
+      );
+    }
 
     body {
       box-sizing: border-box;
@@ -33,13 +55,51 @@
       width: 200px;
       height: 200px;
       background-color: dodgerblue;
-
       display: flex;
       justify-content: center;
       align-items: center;
       font-family: "Comic Neue", cursive;
       color: white;
       font-size: 2rem;
+    }
+
+    .parent {
+      position: relative;
+      padding: 5px;
+      width: 400px;
+      height: 400px;
+    }
+
+    .offset-path {
+      position: absolute;
+      z-index: 10;
+      width: 10px;
+      height: 10px;
+      background-color: tomato;
+      border-radius: 100%;
+
+      offset-path: var(--mein-pfad);
+
+      animation: move 5s infinite linear;
+    }
+
+    @keyframes move {
+      from {
+        offset-distance: 0%;
+      }
+      to {
+        offset-distance: 100%;
+      }
+    }
+
+    .haus {
+      position: absolute;
+      z-index: 1;
+      width: 400px;
+      height: 400px;
+
+      background-color: rgb(82, 156, 156);
+      clip-path: var(--mein-pfad);
     }
   </style>
 </html>
