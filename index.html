@@ -4,161 +4,35 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CSS</title>
-    <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        const container = document.getElementById("container");
-
-        for (let i = 1; i <= 9; i++) {
-          const opacity = (i / 10).toFixed(1);
-          const card = document.createElement("div");
-          card.className = "card";
-          card.style.setProperty("--opacity", opacity);
-          card.textContent = `--alpha(#58A6ff, ${opacity})`;
-          container.appendChild(card);
-        }
-      });
-    </script>
   </head>
   <body>
-    <div class="center">
-      <div class="container" id="container">
-        <div class="note">TRANSPARENCY VARIANTS</div>
-      </div>
-    </div>
+    <h1>My Element</h1>
   </body>
-
   <style>
-    @import url("https://fonts.googleapis.com/css2?family=Geist+Mono:ital,wght@0,100..900;1,100..900&display=swap");
-
-    :root {
-      --my-white: rgb(255, 255, 255);
-      --my-light-gray: rgb(209, 209, 209);
-      --my-gray: rgb(107, 100, 100);
-      --my-gray-dark: rgb(49, 49, 49);
-      --my-background: rgb(23, 16, 37);
-      --my-highlight: rgb(87, 157, 236);
-      --my-blue: #58a6ff;
-
-      /* variable werte */
-      --box-size: 50px;
-      --box-margin: 3px;
-      --calendar-width: calc((var(--box-size) + (var(--box-margin) * 2)) * 4);
-
-      /* theme */
-      --theme: "dark";
-
-      --theme-background-dark: #161b22;
-      --theme-background-light: #f0f6fc;
-      --theme-alternative: #21262d;
-
-      --theme-color-dark: #e6edf3;
-      --theme-color-light: #0d1117;
-      --theme-alternative-color: #e6edf3;
-
-      --opacity: 0.2;
-      /* functions */
-    }
-
-    @function --alpha(--color, --opacity: 1) {
-      result: oklch(from var(--color) l c h / var(--opacity));
-    }
-
     body {
-      height: 100vh;
-      margin: 0;
-      padding: 0;
-      background-color: var(--my-background);
-      font-family: "Geist Mono", monospace;
+      font-family: Poppins, sans-serif;
     }
 
-    .center {
-      background-color: var(--my-color-4);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: stretch;
+    h1 {
+      position: relative;
+      width: max-content;
     }
 
-    .note {
-      margin: 5px;
-      color: var(--my-gray);
-      font-size: 0.65rem;
-    }
+    h1::after {
+      content: "";
+      background: linear-gradient(to right, red, blue);
+      border-radius: 100px;
 
-    .card {
-      font-family: "Geist Mono", monospace;
-      color: var(--my-light-gray);
-      font-size: 0.5rem;
-      padding: 10px;
-      margin: 5px;
-      width: 200px;
-      border: 2px solid;
-      border-radius: 5px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-
-      background-color: --alpha(var(--my-blue), var(--opacity));
-      border-color: --alpha(var(--my-blue), calc(var(--opacity) + 0.2));
-    }
-
-    .buttons {
-      display: flex;
-      flex-direction: row;
-    }
-
-    .toggle-button {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      border: 2px solid var(--my-gray-dark);
-      color: var(--my-white);
+      height: 4px;
       width: 100%;
-      margin: 5px;
-      padding: 10px;
-      border-radius: 5px;
-      font-size: 0.65rem;
-      cursor: pointer;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      transition: 100ms;
     }
 
-    .toggle-button:hover {
-      border: 2px solid var(--my-highlight);
-    }
-
-    .hello-world {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      height: 50px;
-      border: 2px solid var(--my-light-gray);
-      margin: 5px;
-      padding: 15px;
-      border-radius: 10px;
-      width: 250px;
-
-      background: if(
-        style(--theme: dark): var(--theme-background-dark) ;
-          style(--theme: light): var(--theme-background-light) ;
-          else: var(--theme-alternative) ;
-      );
-
-      color: if(
-        style(--theme: dark): var(--theme-color-dark) ;
-          style(--theme: light): var(--theme-color-light) ;
-          else: var(--theme-alternative-color) ;
-      );
-    }
-
-    .title {
-      font:
-        bold 1.2rem "Comic Neue",
-        sans-serif;
-    }
-
-    .subtitle {
-      font-size: 0.65rem;
-      color: var(--my-gray);
+    h1:hover::after {
+      width: 0;
     }
   </style>
 </html>
