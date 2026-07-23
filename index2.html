@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My page</title>
+    <script src="components/product/product.js"></script>
+  </head>
+  <body>
+    <h1>My product card</h1>
+    <product-card
+      title="Ultra Run Sneakers"
+      price="$120"
+      image="shoe.jpg"
+      description="Lightweight running shoes for everyday training."
+    >
+    </product-card>
+  </body>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      border-style: boder-box;
+    }
+
+    .product-card {
+      border-radius: 15px;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: rgb(214, 214, 214);
+      margin: 10px;
+      padding: 10px;
+    }
+
+    .image {
+      width: 150px;
+    }
+  </style>
+</html>

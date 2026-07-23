@@ -1,12 +1,64 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style/main.css">
-    <title>Document</title>
-</head>
-<body>
-    <h1>hello, world!</h1>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS</title>
+  </head>
+  <body>
+    <button>Gradient Button</button>
+  </body>
+  <style>
+    :root {
+      --background-color: #0b0d10;
+      --background-color-button: #161a20;
+      --color-button: #f0f0f0;
+    }
+
+    body {
+      background-color: var(--background-color);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    button {
+      padding: 1em 2em;
+      background-color: var(--background-color-button);
+      border: none;
+      color: var(--color-button);
+      border-radius: 1000px;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    button::after {
+      content: "";
+      position: absolute;
+      height: 107%;
+      width: 102%;
+      border-radius: 1000px;
+      background-image: linear-gradient(
+        to bottom right,
+        rgba(255, 84, 84, 0.5),
+        rgba(194, 253, 217, 0.5)
+      );
+      z-index: -1;
+    }
+
+    button:hover {
+      z-index: 0;
+    }
+
+    button:hover::after {
+      box-shadow:
+        0 0 10px rgba(255, 84, 84, 0.5),
+        0 0 40px rgba(194, 253, 217, 0.5),
+        0 0 80px rgba(255, 84, 84, 0.5);
+    }
+  </style>
 </html>
