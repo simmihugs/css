@@ -1,0 +1,27 @@
+@import url("https://fonts.googleapis.com/css2?family=Playwrite+BR+Guides&display=swap");
+
+body {
+  font-family: "Playwrite BR Guides", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.box {
+  border: 1px dashed gray;
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.box2 {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.raw {
+  display: flex;
+}
