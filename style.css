@@ -1,9 +1,44 @@
-@import url("https://fonts.googleapis.com/css2?family=Playwrite+BR+Guides&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Prociono&display=swap");
 
 body {
-  font-family: "Playwrite BR Guides", cursive;
-  font-weight: 400;
+  font-family: "Prociono", serif;
+  font-weight: 200;
   font-style: normal;
+}
+
+.container {
+  flex: 1;
+}
+.svg-box {
+  width: fit-content;
+}
+
+.legend1 {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  p {
+    margin: 0;
+    padding: 0;
+    color: gray;
+  }
+}
+
+.legend2 {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  p {
+    color: gray;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+.svg-box-inner {
+  border: 1px dashed gray;
+  width: fit-content;
 }
 
 .box {
@@ -13,7 +48,6 @@ body {
 .cell {
   display: flex;
   flex-direction: column;
-  flex: 1;
 }
 
 .box2 {
@@ -24,4 +58,5 @@ body {
 
 .raw {
   display: flex;
+  align-items: center;
 }
